@@ -1,0 +1,32 @@
+module Day5 where
+
+import Crypto.Hash.MD5
+import Data.ByteString (ByteString)
+import Data.ByteString qualified as B
+import Data.ByteString.Char8 qualified as BC
+import Data.Char (intToDigit)
+import Paths_AOC2016
+
+buildHash doorId i = (B.index s 0, B.index s 1, B.index s 2)
+  where
+    s = hash (B.append doorId (BC.pack (show i)))
+
+n0 = 1000
+
+day5a doorId =
+  take
+    8
+    [ intToDigit $ fromIntegral z
+    | i <- [0 ..]
+    , let (!x, y, z) = buildHash doorId i
+    , x == 0
+    , y == 0
+    , z < 16
+    ]
+
+day5 :: IO (String, String)
+day5 = do
+  input <- B.init <$> (getDataDir >>= B.readFile . (++ "/input/input5.txt"))
+  let finalAnsa = day5a input
+  let finalAnsb = ""
+  pure (finalAnsa, finalAnsb)
